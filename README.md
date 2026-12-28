@@ -216,20 +216,20 @@ The roadmap is split into two phases. Weeks 1–8 establish the reliability-focu
 
 | Week | Milestone | Plan |
 |---|---|---|
-| 1 | Foundation and authentication | [Week 1 plan](docs/week1.md): repository, Docker Compose, PostgreSQL migrations, registration, login, and mailbox identity. |
-| 2 | Internal mailbox | [Week 2 plan](docs/week2.md): message model, inbox/sent/drafts/trash, reply/forward, threads, pagination, and authorization. |
-| 3 | SMTP interoperability | [Week 3 plan](docs/week3.md): inbound SMTP, MIME parsing, recipient validation, outbound SMTP to Mailpit. |
-| 4 | Durable asynchronous delivery | [Week 4 plan](docs/week4.md): transactional outbox, RabbitMQ, workers, acknowledgements, retries, and idempotency. |
-| 5 | Chaos engineering | [Week 5 plan](docs/week5.md): crash injection, network faults, invariant checker, and recovery evidence. |
-| 6 | Observability | [Week 6 plan](docs/week6.md): delivery event timeline, structured logs, OpenTelemetry, and tracing. |
-| 7 | Search and performance | [Week 7 plan](docs/week7.md): PostgreSQL full-text search, query plans, concurrent workers, and k6 benchmarks. |
-| 8 | Finalize the core prototype | [Week 8 plan](docs/week8.md): clean-clone verification, demo, failure walkthrough, security review, and documentation. |
+| 1 | Foundation and authentication | [Week 1 plan](docs/week01.md): repository, Docker Compose, PostgreSQL migrations, registration, login, and mailbox identity. |
+| 2 | Internal mailbox | [Week 2 plan](docs/week02.md): message model, inbox/sent/drafts/trash, reply/forward, threads, pagination, and authorization. |
+| 3 | SMTP interoperability | [Week 3 plan](docs/week03.md): inbound SMTP, MIME parsing, recipient validation, outbound SMTP to Mailpit. |
+| 4 | Durable asynchronous delivery | [Week 4 plan](docs/week04.md): transactional outbox, RabbitMQ, workers, acknowledgements, retries, and idempotency. |
+| 5 | Chaos engineering | [Week 5 plan](docs/week05.md): crash injection, network faults, invariant checker, and recovery evidence. |
+| 6 | Observability | [Week 6 plan](docs/week06.md): delivery event timeline, structured logs, OpenTelemetry, and tracing. |
+| 7 | Search and performance | [Week 7 plan](docs/week07.md): PostgreSQL full-text search, query plans, concurrent workers, and k6 benchmarks. |
+| 8 | Finalize the core prototype | [Week 8 plan](docs/week08.md): clean-clone verification, demo, failure walkthrough, security review, and documentation. |
 
 ### Phase 2 — Platform Completion
 
 | Week | Milestone | Plan |
 |---|---|---|
-| 9 | Attachments and MIME safety | [Week 9 plan](docs/week9.md): MinIO, attachment metadata, safe uploads/downloads, checksums, authorization, and reconciliation. |
+| 9 | Attachments and MIME safety | [Week 9 plan](docs/week09.md): MinIO, attachment metadata, safe uploads/downloads, checksums, authorization, and reconciliation. |
 | 10 | Real-time mailbox | [Week 10 plan](docs/week10.md): authenticated WebSockets, mailbox subscriptions, publish-after-commit, reconnect, and state reconciliation. |
 | 11 | Deployment and operations | [Week 11 plan](docs/week11.md): production-oriented containers, NGINX, TLS, GitHub Actions, health checks, backup/restore, and runbooks. |
 | 12 | External email readiness | [Week 12 plan](docs/week12.md): SMTP policy, MX/TLS, SPF/DKIM/DMARC, bounce handling, abuse controls, and final acceptance tests. |
