@@ -208,86 +208,33 @@ This is a conceptual model; exact columns, constraints, and indexes will be desi
 
 API details, validation rules, authorization, error formats, and cursor semantics will be specified before each endpoint is implemented.
 
-## Eight-week implementation plan
+## Twelve-week implementation plan
 
-The weeks are **milestones, not promises**. Each week ends with a demonstrable, tested result. If a milestone is not stable, extend it rather than piling on features.
+The roadmap is split into two phases. Weeks 1–8 establish the reliability-focused mail core; Weeks 9–12 complete attachments, real-time notifications, deployment operations, and controlled external email readiness. These are milestones, not promises. Each week ends with a demonstrable, tested result. If a milestone is not stable, extend it rather than piling on features.
 
-### Week 1 — Requirements, architecture, and foundation
-- Write functional and non-functional requirements.
-- Draw component, sequence, and data-model diagrams.
-- Define module boundaries and API conventions.
-- Set up repository structure, TypeScript, Next.js, NestJS, PostgreSQL, and Docker Compose.
-- Add configuration validation, migrations, linting, formatting, and basic CI.
-- Implement registration, login, and mailbox creation.
+### Phase 1 — Reliable Mail Core
 
-**Exit criteria:** A user can register, log in, and obtain a mailbox; the environment starts reproducibly.
+| Week | Milestone | Plan |
+|---|---|---|
+| 1 | Foundation and authentication | [Week 1 plan](docs/week1.md): repository, Docker Compose, PostgreSQL migrations, registration, login, and mailbox identity. |
+| 2 | Internal mailbox | [Week 2 plan](docs/week2.md): message model, inbox/sent/drafts/trash, reply/forward, threads, pagination, and authorization. |
+| 3 | SMTP interoperability | [Week 3 plan](docs/week3.md): inbound SMTP, MIME parsing, recipient validation, outbound SMTP to Mailpit. |
+| 4 | Durable asynchronous delivery | [Week 4 plan](docs/week4.md): transactional outbox, RabbitMQ, workers, acknowledgements, retries, and idempotency. |
+| 5 | Chaos engineering | [Week 5 plan](docs/week5.md): crash injection, network faults, invariant checker, and recovery evidence. |
+| 6 | Observability | [Week 6 plan](docs/week6.md): delivery event timeline, structured logs, OpenTelemetry, and tracing. |
+| 7 | Search and performance | [Week 7 plan](docs/week7.md): PostgreSQL full-text search, query plans, concurrent workers, and k6 benchmarks. |
+| 8 | Finalize the core prototype | [Week 8 plan](docs/week8.md): clean-clone verification, demo, failure walkthrough, security review, and documentation. |
 
-### Week 2 — Internal mailbox and message model
-- Design and migrate users, mailboxes, messages, recipients, mailbox items, and threads.
-- Implement inbox, sent, drafts, trash, read/unread, and starred state.
-- Implement compose, reply, and forward for internal users.
-- Add cursor pagination and authorization checks.
-- Build the basic email client UI.
+### Phase 2 — Platform Completion
 
-**Exit criteria:** Two test users can exchange internal messages and see correct mailbox views.
+| Week | Milestone | Plan |
+|---|---|---|
+| 9 | Attachments and MIME safety | [Week 9 plan](docs/week9.md): MinIO, attachment metadata, safe uploads/downloads, checksums, authorization, and reconciliation. |
+| 10 | Real-time mailbox | [Week 10 plan](docs/week10.md): authenticated WebSockets, mailbox subscriptions, publish-after-commit, reconnect, and state reconciliation. |
+| 11 | Deployment and operations | [Week 11 plan](docs/week11.md): production-oriented containers, NGINX, TLS, GitHub Actions, health checks, backup/restore, and runbooks. |
+| 12 | External email readiness | [Week 12 plan](docs/week12.md): SMTP policy, MX/TLS, SPF/DKIM/DMARC, bounce handling, abuse controls, and final acceptance tests. |
 
-### Week 3 — Attachments and real-time updates
-- Add MinIO and attachment metadata.
-- Implement safe upload/download flows, size limits, MIME validation, and access control.
-- Add WebSocket authentication and mailbox subscription.
-- Notify recipients after a committed message arrives.
-- Handle reconnects by refetching authoritative mailbox state.
-
-**Exit criteria:** Attachments are stored outside PostgreSQL and a recipient's open inbox updates without manual refresh.
-
-### Week 4 — Durable asynchronous delivery
-- Add RabbitMQ and a separate worker process.
-- Add the transactional outbox and publisher confirmation flow.
-- Implement durable queues, acknowledgments, retry scheduling, and dead-letter handling.
-- Add idempotency and duplicate-delivery tests.
-- Track queued, processing, delivered, retrying, and failed states.
-
-**Exit criteria:** Killing a worker does not silently lose accepted internal messages; redelivery does not create duplicate mailbox items.
-
-### Week 5 — Search and database performance
-- Add practical PostgreSQL indexes and inspect query plans.
-- Benchmark mailbox pagination and common reads.
-- Add Redis only for measured cache/rate-limit needs.
-- Build search first with PostgreSQL full-text search.
-- Introduce OpenSearch only when the search requirements justify a separate index.
-- Make indexing asynchronous and rebuildable.
-
-**Exit criteria:** Search and mailbox queries have documented behavior and benchmark baselines.
-
-### Week 6 — External email interoperability
-- Learn SMTP commands, response codes, message envelope versus headers, MIME, DNS, MX, and TLS.
-- Build an SMTP outbound adapter with timeouts and bounded retries.
-- Add inbound SMTP only after defining recipient/domain validation and abuse controls.
-- Configure a controlled test domain/environment before public sending.
-- Investigate SPF, DKIM, DMARC, reverse DNS, bounce handling, and reputation.
-
-**Exit criteria:** A controlled external test can send or receive mail where domain and hosting prerequisites permit. Do not claim production deliverability from a successful SMTP test.
-
-### Week 7 — Deployment and operations
-- Harden Docker images and runtime configuration.
-- Deploy to a Linux host or cloud environment.
-- Put NGINX in front of the API and WebSocket gateway.
-- Add GitHub Actions build, test, and deployment checks.
-- Add health/readiness checks, structured logs, metrics, traces, and dashboards.
-- Document secrets, backups, migrations, and rollback procedures.
-- Explore Kubernetes only if deployment/scaling needs justify it.
-
-**Exit criteria:** A repeatable deployment exists and the system can be diagnosed using logs, metrics, and traces.
-
-### Week 8 — Reliability, load testing, and documentation
-- Use k6 to load-test APIs and delivery throughput.
-- Measure P50, P95, P99, throughput, error rate, and queue age.
-- Test broker outage, worker crash, database restart, duplicate events, and object-storage failure.
-- Verify retry limits, dead-letter inspection, recovery, and backup restore.
-- Review security boundaries and dependency vulnerabilities.
-- Write architecture decision records and publish benchmark results.
-
-**Exit criteria:** The project has reproducible tests, measured limits, documented failure behavior, and a clear list of known limitations.
+**Completion rule:** A roadmap item is not complete merely because code or documentation exists. Its exit criteria must be implemented, tested, and supported by evidence. External SMTP remains at-least-once; remote SMTP acceptance does not prove inbox placement, and MailForge does not claim exactly-once external delivery.
 
 ## Quality attributes and initial targets
 
